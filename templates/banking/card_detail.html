@@ -1,46 +1,156 @@
 {% extends "base.html" %}
 {% load jalali_tags %}
 
-{% block title %}{{ card.title }}{% endblock %}
+{% block title %}{{ card.title }} | کارت‌های بانکی{% endblock %}
 
 {% block content %}
-<h2>{{ card.title }}</h2>
-<div class="summary-box">
-    <p><strong>بانک:</strong> {{ card.bank_name|default:"—" }}</p>
-    <p><strong>شماره کارت:</strong> {{ card.card_number|mask_card }}</p>
-    <p><strong>شماره حساب:</strong> {{ card.account_number|default:"—" }}</p>
-    <p><strong>موجودی:</strong> {{ card.balance|money }}</p>
-    <p><strong>مجموع درآمد:</strong> <span class="positive">{{ income_total|money }}</span></p>
-    <p><strong>مجموع هزینه:</strong> <span class="negative">{{ expense_total|money }}</span></p>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb">
+            <a href="{% url 'banking:card_list' %}">کارت‌ها</a>
+            <span>/</span>
+            <span>{{ card.title }}</span>
+        </div>
+        <h1 class="page-title">{{ card.title }}</h1>
+        <p class="page-subtitle">جزئیات و تراکنش‌های این کارت</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn--secondary" href="{% url 'banking:card_list' %}">بازگشت</a>
+        <a class="btn btn--primary" href="{% url 'banking:card_edit' card.pk %}">ویرایش کارت</a>
+    </div>
 </div>
 
-<h3>تراکنش‌های اخیر</h3>
-<table>
-    <thead>
-        <tr>
-            <th>تاریخ</th>
-            <th>عنوان</th>
-            <th>دسته</th>
-            <th>مبلغ</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for tx in recent_transactions %}
-        <tr>
-            <td>{{ tx.transaction_date|jalali }}</td>
-            <td>
-                {{ tx.title }}
-                {% if tx.transaction_kind == 'transfer' %}<span class="transfer-label">(انتقال)</span>{% endif %}
-            </td>
-            <td>{{ tx.category.name|default:"—" }}</td>
-            <td class="{% if tx.amount > 0 %}positive{% else %}negative{% endif %}">
-                {% if tx.amount > 0 %}+{% endif %}{{ tx.amount|money }}
-            </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="4">تراکنشی وجود ندارد.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
-<p><a href="{% url 'banking:card_list' %}">بازگشت</a></p>
+<div class="content-grid content-grid--main-side">
+    <div class="stack">
+        <a class="bank-card {% if card.is_cash %}bank-card--cash{% else %}grad-1{% endif %}" href="{% url 'banking:card_edit' card.pk %}" style="min-height: 200px;">
+            <div class="bank-card__top">
+                <span class="bank-card__title">{{ card.title }}</span>
+                <span class="bank-card__badge">{% if card.is_cash %}کیف پول{% else %}{{ card.bank_name|default:"بانک" }}{% endif %}</span>
+            </div>
+            <div class="bank-card__number{% if card.is_cash %} bank-card__number--text{% endif %}">
+                {% if card.is_cash %}کیف پول نقدی{% else %}{{ card.card_number|mask_card }}{% endif %}
+            </div>
+            <div class="bank-card__bottom">
+                <div>
+                    <span class="bank-card__label">موجودی فعلی</span>
+                    <span class="bank-card__amount">{{ card.balance|money }} <small>تومان</small></span>
+                </div>
+                <span class="bank-card__chip" aria-hidden="true"></span>
+            </div>
+        </a>
+
+        <div class="stat-grid stat-grid--3">
+            <div class="stat-card stat-card--primary">
+                <span class="stat-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                    </svg>
+                </span>
+                <div class="stat-card__body">
+                    <span class="stat-card__label">موجودی</span>
+                    <span class="stat-card__value">{{ card.balance|money }}</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card--success">
+                <span class="stat-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path>
+                    </svg>
+                </span>
+                <div class="stat-card__body">
+                    <span class="stat-card__label">مجموع درآمد</span>
+                    <span class="stat-card__value">{{ income_total|money }}</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card--danger">
+                <span class="stat-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>
+                    </svg>
+                </span>
+                <div class="stat-card__body">
+                    <span class="stat-card__label">مجموع هزینه</span>
+                    <span class="stat-card__value">{{ expense_total|money }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <aside class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">اطلاعات کارت</h2>
+            </div>
+        </div>
+        <div class="info-list">
+            <div class="info-row">
+                <span class="info-row__label">نام بانک</span>
+                <span class="info-row__value">{{ card.bank_name|default:"—" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-row__label">شماره کارت</span>
+                <span class="info-row__value" dir="ltr">{{ card.card_number|mask_card }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-row__label">شماره حساب</span>
+                <span class="info-row__value">{{ card.account_number|default:"—" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-row__label">وضعیت</span>
+                <span class="info-row__value">
+                    {% if card.is_active %}
+                    <span class="badge badge--income">فعال</span>
+                    {% else %}
+                    <span class="badge badge--muted">غیرفعال</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<section class="card">
+    <div class="card__header">
+        <div class="card__heading">
+            <h2 class="card__title">تراکنش‌های اخیر</h2>
+            <p class="card__subtitle">آخرین تراکنش‌های این کارت</p>
+        </div>
+        <a class="link" href="{% url 'transactions:list' %}?card={{ card.pk }}">مشاهدهٔ همه</a>
+    </div>
+    {% if recent_transactions %}
+    <div class="table-wrap">
+        <table class="table table--responsive">
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>عنوان</th>
+                    <th>دسته</th>
+                    <th>مبلغ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in recent_transactions %}
+                <tr>
+                    <td data-label="تاریخ">{{ tx.transaction_date|jalali }}</td>
+                    <td data-label="عنوان">
+                        <span class="tx-title">
+                            {{ tx.title }}
+                            {% if tx.transaction_kind == 'transfer' %}<span class="tx-type">انتقال</span>{% endif %}
+                        </span>
+                    </td>
+                    <td data-label="دسته">{{ tx.category.name|default:"—" }}</td>
+                    <td data-label="مبلغ" class="cell-amount {% if tx.amount > 0 %}amount-positive{% else %}amount-negative{% endif %}">
+                        {% if tx.amount > 0 %}+{% endif %}{{ tx.amount|money }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% include "components/empty_state.html" with title="تراکنشی برای این کارت ثبت نشده" text="به‌زودی تراکنش‌های این کارت اینجا نمایش داده می‌شود." %}
+    {% endif %}
+</section>
 {% endblock %}

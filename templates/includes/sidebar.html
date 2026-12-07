@@ -1,0 +1,171 @@
+<aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="sidebar__brand">
+        <a class="brand" href="{% url 'dashboard:weekly' %}">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                    <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+            </span>
+            <span class="brand__text">
+                <span class="brand__name">آی‌پرو مکس</span>
+                <span class="brand__sub">مدیریت مالی شخصی</span>
+            </span>
+        </a>
+        <button class="icon-btn sidebar__close" type="button" data-sidebar-close aria-label="بستن منو">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar__nav">
+        <span class="nav-section-title">منوی اصلی</span>
+
+        <a class="nav-item{% if active_section == 'dashboard' %} is-active{% endif %}"
+           href="{% url 'dashboard:weekly' %}"
+           {% if active_section == 'dashboard' %}aria-current="page"{% endif %}>
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+                    <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+                    <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+                </svg>
+            </span>
+            <span class="nav-item__label">داشبورد</span>
+        </a>
+
+        <a class="nav-item{% if active_section == 'cards' %} is-active{% endif %}"
+           href="{% url 'banking:card_list' %}"
+           {% if active_section == 'cards' %}aria-current="page"{% endif %}>
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <path d="M2 10h20"></path>
+                </svg>
+            </span>
+            <span class="nav-item__label">کارت‌های بانکی</span>
+        </a>
+
+        <div class="nav-group">
+            <a class="nav-item{% if active_section == 'transactions' or active_section == 'transfers' or active_section == 'categories' %} is-active{% endif %}"
+               href="{% url 'transactions:list' %}"
+               {% if active_section == 'transactions' %}aria-current="page"{% endif %}>
+                <span class="nav-item__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m7 15 5 5 5-5"></path>
+                        <path d="m7 9 5-5 5 5"></path>
+                    </svg>
+                </span>
+                <span class="nav-item__label">تراکنش‌ها</span>
+            </a>
+            <div class="nav-sub">
+                <a class="nav-subitem{% if active_section == 'transfers' %} is-active{% endif %}" href="{% url 'banking:transfer_list' %}">انتقال‌ها</a>
+                <a class="nav-subitem{% if active_section == 'categories' %} is-active{% endif %}" href="{% url 'transactions:category_list' %}">دسته‌بندی‌ها</a>
+            </div>
+        </div>
+
+        <a class="nav-item{% if active_section == 'budget' %} is-active{% endif %}"
+           href="{% url 'pages:budget' %}">
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                    <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+            </span>
+            <span class="nav-item__label">بودجه‌بندی</span>
+            <span class="nav-item__badge">به‌زودی</span>
+        </a>
+
+        <a class="nav-item{% if active_section == 'reports' %} is-active{% endif %}"
+           href="{% url 'pages:reports' %}">
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <rect x="7" y="12" width="3" height="6" rx="0.5"></rect>
+                    <rect x="12" y="8" width="3" height="10" rx="0.5"></rect>
+                    <rect x="17" y="5" width="3" height="13" rx="0.5"></rect>
+                </svg>
+            </span>
+            <span class="nav-item__label">گزارش‌های مالی</span>
+        </a>
+
+        <a class="nav-item{% if active_section == 'goals' %} is-active{% endif %}"
+           href="{% url 'pages:goals' %}">
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <circle cx="12" cy="12" r="1"></circle>
+                </svg>
+            </span>
+            <span class="nav-item__label">اهداف مالی</span>
+            <span class="nav-item__badge">به‌زودی</span>
+        </a>
+
+        <a class="nav-item{% if active_section == 'assistant' %} is-active{% endif %}"
+           href="{% url 'pages:assistant' %}">
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3"></path>
+                    <path d="M12 18v3"></path>
+                    <path d="M3 12h3"></path>
+                    <path d="M18 12h3"></path>
+                    <path d="m5.6 5.6 2.1 2.1"></path>
+                    <path d="m16.3 16.3 2.1 2.1"></path>
+                    <path d="m18.4 5.6-2.1 2.1"></path>
+                    <path d="m7.7 16.3-2.1 2.1"></path>
+                    <circle cx="12" cy="12" r="3.2"></circle>
+                </svg>
+            </span>
+            <span class="nav-item__label">دستیار هوشمند مالی</span>
+            <span class="nav-item__badge">به‌زودی</span>
+        </a>
+
+        <span class="nav-section-title">مدیریت</span>
+
+        <a class="nav-item{% if active_section == 'settings' %} is-active{% endif %}"
+           href="{% url 'pages:settings' %}"
+           {% if active_section == 'settings' %}aria-current="page"{% endif %}>
+            <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 21v-7"></path>
+                    <path d="M4 10V3"></path>
+                    <path d="M12 21v-9"></path>
+                    <path d="M12 8V3"></path>
+                    <path d="M20 21v-5"></path>
+                    <path d="M20 12V3"></path>
+                    <path d="M1 14h6"></path>
+                    <path d="M9 8h6"></path>
+                    <path d="M17 16h6"></path>
+                </svg>
+            </span>
+            <span class="nav-item__label">تنظیمات</span>
+        </a>
+    </nav>
+
+    <div class="sidebar__footer">
+        <div class="user-chip">
+            <span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+            <div class="user-chip__meta">
+                <span class="user-chip__name">{{ user.get_full_name|default:user.username }}</span>
+                <span class="user-chip__handle">@{{ user.username }}</span>
+            </div>
+        </div>
+        <form class="logout-form" method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--ghost btn--sm btn--block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <path d="m16 17 5-5-5-5"></path>
+                    <path d="M21 12H9"></path>
+                </svg>
+                خروج از حساب
+            </button>
+        </form>
+    </div>
+</aside>

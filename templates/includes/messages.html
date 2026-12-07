@@ -1,7 +1,11 @@
 {% if messages %}
-<ul class="messages">
+<div class="toast-stack" role="status" aria-live="polite">
     {% for message in messages %}
-    <li>{{ message }}</li>
+    <div class="toast toast--{{ message.tags|default:'info' }}">
+        <span class="toast__dot" aria-hidden="true"></span>
+        <span class="toast__text">{{ message }}</span>
+        <button class="toast__close" type="button" data-toast-close aria-label="بستن پیام">&times;</button>
+    </div>
     {% endfor %}
-</ul>
+</div>
 {% endif %}

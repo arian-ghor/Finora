@@ -1,13 +1,49 @@
 {% extends "base.html" %}
 
-{% block title %}{% if object %}ویرایش کارت{% else %}کارت جدید{% endif %}{% endblock %}
+{% block title %}{% if object %}ویرایش کارت{% else %}کارت جدید{% endif %} | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>{% if object %}ویرایش کارت{% else %}کارت جدید{% endif %}</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">ذخیره</button>
-    <a class="btn" href="{% url 'banking:card_list' %}">انصراف</a>
-</form>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb">
+            <a href="{% url 'banking:card_list' %}">کارت‌ها</a>
+            <span>/</span>
+            <span>{% if object %}ویرایش{% else %}کارت جدید{% endif %}</span>
+        </div>
+        <h1 class="page-title">{% if object %}ویرایش کارت{% else %}کارت جدید{% endif %}</h1>
+        <p class="page-subtitle">اطلاعات کارت بانکی یا کیف پول نقدی خود را وارد کنید</p>
+    </div>
+</div>
+
+<div class="card form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="callout callout--danger" role="alert">
+            {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if object and object.is_cash %}
+        <div class="callout callout--info" style="margin-bottom: var(--space-4);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>
+            </svg>
+            <span>این کارت، کیف پول نقدی است؛ بنابراین شمارهٔ کارت برای آن ثبت نمی‌شود.</span>
+        </div>
+        {% endif %}
+
+        <div class="form-grid">
+            {% for field in form %}
+                {% include "components/form_field.html" with field=field %}
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">ذخیره</button>
+            <a class="btn btn--ghost" href="{% url 'banking:card_list' %}">انصراف</a>
+        </div>
+    </form>
+</div>
 {% endblock %}

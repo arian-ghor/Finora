@@ -1,39 +1,64 @@
 {% extends "base.html" %}
 {% load jalali_tags %}
 
-{% block title %}انتقال‌ها{% endblock %}
+{% block title %}انتقال‌ها | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>انتقال‌ها</h2>
-<p><a class="btn" href="{% url 'banking:transfer_create' %}">+ انتقال جدید</a></p>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb">
+            <a href="{% url 'transactions:list' %}">تراکنش‌ها</a>
+            <span>/</span>
+            <span>انتقال‌ها</span>
+        </div>
+        <h1 class="page-title">انتقال‌ها</h1>
+        <p class="page-subtitle">انتقال وجه بین کارت‌ها و کیف پول نقدی</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn--primary" href="{% url 'banking:transfer_create' %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path><path d="M5 12h14"></path>
+            </svg>
+            انتقال جدید
+        </a>
+    </div>
+</div>
 
-<table>
-    <thead>
-        <tr>
-            <th>تاریخ</th>
-            <th>از کارت</th>
-            <th>به کارت</th>
-            <th>مبلغ</th>
-            <th>توضیحات</th>
-            <th>عملیات</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for t in transfers %}
-        <tr>
-            <td data-label="تاریخ">{{ t.transfer_date|jalali }}</td>
-            <td data-label="از">{{ t.from_card.title }}</td>
-            <td data-label="به">{{ t.to_card.title }}</td>
-            <td data-label="مبلغ">{{ t.amount|money }}</td>
-            <td data-label="توضیحات">{{ t.description|default:"—" }}</td>
-            <td data-label="عملیات">
-                <a href="{% url 'banking:transfer_edit' t.pk %}">ویرایش</a>
-                <a href="{% url 'banking:transfer_delete' t.pk %}">حذف</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="6">انتقالی ثبت نشده است.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="card">
+    {% if transfers %}
+    <div class="table-wrap">
+        <table class="table table--responsive">
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>از کارت</th>
+                    <th>به کارت</th>
+                    <th>مبلغ</th>
+                    <th>توضیحات</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transfers %}
+                <tr>
+                    <td data-label="تاریخ">{{ t.transfer_date|jalali }}</td>
+                    <td data-label="از کارت">{{ t.from_card.title }}</td>
+                    <td data-label="به کارت">{{ t.to_card.title }}</td>
+                    <td data-label="مبلغ" class="cell-amount">{{ t.amount|money }}</td>
+                    <td data-label="توضیحات">{{ t.description|default:"—"|truncatewords:8 }}</td>
+                    <td data-label="عملیات">
+                        <div class="cell-actions">
+                            <a href="{% url 'banking:transfer_edit' t.pk %}">ویرایش</a>
+                            <a class="is-danger" href="{% url 'banking:transfer_delete' t.pk %}">حذف</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% include "components/empty_state.html" with title="انتقالی ثبت نشده است" text="برای جابه‌جایی وجه بین کارت‌ها، اولین انتقال را ثبت کنید." %}
+    {% endif %}
+</div>
 {% endblock %}

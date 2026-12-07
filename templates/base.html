@@ -1,30 +1,58 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>{% block title %}مدیریت مالی شخصی{% endblock %}</title>
-    {% load static %}
+
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem("fin-theme") || "system";
+                var dark = mode === "dark" ||
+                    (mode === "system" && window.matchMedia &&
+                        window.matchMedia("(prefers-color-scheme: dark)").matches);
+                var root = document.documentElement;
+                root.setAttribute("data-theme", dark ? "dark" : "light");
+                root.setAttribute("data-theme-mode", mode);
+            } catch (e) { /* no-op */ }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="https://unpkg.com/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
     {% if user.is_authenticated %}
-    <header>
-        <h1>مدیریت مالی شخصی</h1>
-        {% include "includes/navigation.html" %}
-    </header>
-    {% endif %}
-
-    <main>
+    <div class="app-shell" id="appShell">
+        {% include "includes/sidebar.html" %}
+        <div class="app-overlay" id="appOverlay" hidden></div>
+        <div class="app-main">
+            {% include "includes/topbar.html" %}
+            <main class="app-content">
+                {% include "includes/messages.html" %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    <main class="auth-shell">
         {% include "includes/messages.html" %}
-        {% block content %}{% endblock %}
+        {% block auth_content %}{% endblock %}
     </main>
+    {% endif %}
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://unpkg.com/persian-date@1.1.0/dist/persian-date.min.js"></script>
     <script src="https://unpkg.com/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
     <script src="{% static 'js/app.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>

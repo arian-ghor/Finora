@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}بودجه‌بندی | مدیریت مالی شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>بودجه‌بندی</span></div>
+        <h1 class="page-title">بودجه‌بندی</h1>
+        <p class="page-subtitle">برای هر دسته سقف هزینه تعیین کنید</p>
+    </div>
+</div>
+
+<section class="hero-card">
+    <div class="hero-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20"></path>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+    </div>
+    <div class="hero-card__body">
+        <h2 class="hero-card__title">
+            بودجهٔ هوشمند
+            <span class="badge badge--muted">به‌زودی</span>
+        </h2>
+        <p class="hero-card__text">
+            به‌زودی می‌توانید برای هر دستهٔ هزینه سقف ماهانه تعیین کنید، پیشرفت خرج‌کرد را زنده ببینید و پیش از عبور از بودجه هشدار بگیرید.
+        </p>
+        <div class="hero-card__actions">
+            <a class="btn btn--primary" href="{% url 'dashboard:weekly' %}">بازگشت به داشبورد</a>
+            <a class="btn btn--secondary" href="{% url 'transactions:create' %}">ثبت تراکنش</a>
+        </div>
+    </div>
+</section>
+
+<div class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">بودجهٔ ماهانه</h3>
+        <p class="feature-card__text">سقف هزینه برای هر دسته در هر ماه شمسی تعریف کنید.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">هشدار هزینه</h3>
+        <p class="feature-card__text">وقتی به سقف بودجه نزدیک شدید، به‌موقع مطلع شوید.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">تحلیل روند</h3>
+        <p class="feature-card__text">روند خرج‌کرد خود را در طول ماه مقایسه و بهتر مدیریت کنید.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,39 +1,60 @@
 {% extends "base.html" %}
 
-{% block title %}{% if object %}ویرایش تراکنش{% else %}تراکنش جدید{% endif %}{% endblock %}
+{% block title %}{% if object %}ویرایش تراکنش{% else %}تراکنش جدید{% endif %} | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>{% if object %}ویرایش تراکنش{% else %}تراکنش جدید{% endif %}</h2>
-<form method="post">
-    {% csrf_token %}
-    {% for field in form %}
-        {% if field.name != "new_category_name" %}
-        <p>
-            {{ field.label_tag }}
-            {{ field }}
-            {{ field.errors }}
-        </p>
-        {% endif %}
-    {% endfor %}
-    <p>
-        <a href="#" id="toggle-new-category">+ دسته‌بندی جدید</a>
-    </p>
-    <div id="new-category-panel" class="hidden">
-        <p><em>مبلغ مثبت = دسته درآمد | مبلغ منفی = دسته هزینه</em></p>
-        <p>
-            {{ form.new_category_name.label_tag }}
-            {{ form.new_category_name }}
-            {{ form.new_category_name.errors }}
-        </p>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb">
+            <a href="{% url 'transactions:list' %}">تراکنش‌ها</a>
+            <span>/</span>
+            <span>{% if object %}ویرایش{% else %}تراکنش جدید{% endif %}</span>
+        </div>
+        <h1 class="page-title">{% if object %}ویرایش تراکنش{% else %}تراکنش جدید{% endif %}</h1>
+        <p class="page-subtitle">مبلغ مثبت درآمد و مبلغ منفی هزینه است</p>
     </div>
-    {% if form.non_field_errors %}
-    <ul class="errorlist">
-        {% for error in form.non_field_errors %}
-        <li>{{ error }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-    <button type="submit">ذخیره</button>
-    <a class="btn" href="{% url 'transactions:list' %}">انصراف</a>
-</form>
+</div>
+
+<div class="card form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="callout callout--danger" role="alert" style="margin-bottom: var(--space-4);">
+            {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-grid">
+            {% for field in form %}
+                {% if field.name != "new_category_name" %}
+                    {% include "components/form_field.html" with field=field %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="callout callout--info" style="margin-top: var(--space-4);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>
+            </svg>
+            <span>مبلغ مثبت به معنی درآمد و مبلغ منفی به معنی هزینه است. برای مبلغ مثبت فقط دستهٔ درآمد و برای مبلغ منفی فقط دستهٔ هزینه قابل انتخاب است.</span>
+        </div>
+
+        <div style="margin-top: var(--space-4);">
+            <a href="#" id="toggle-new-category" class="link">+ افزودن دسته‌بندی جدید</a>
+        </div>
+
+        <div id="new-category-panel" class="hidden" style="margin-top: var(--space-3);">
+            <div class="callout callout--warning" style="margin-bottom: var(--space-3);">
+                <span>اگر دستهٔ مورد نظر در فهرست نیست، نام آن را اینجا وارد کنید. نوع دسته بر اساس علامت مبلغ تعیین می‌شود.</span>
+            </div>
+            {% include "components/form_field.html" with field=form.new_category_name %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">ذخیره</button>
+            <a class="btn btn--ghost" href="{% url 'transactions:list' %}">انصراف</a>
+        </div>
+    </form>
+</div>
 {% endblock %}

@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static jalali_tags %}
+
+{% block title %}گزارش‌های مالی | مدیریت مالی شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>گزارش‌ها</span></div>
+        <h1 class="page-title">گزارش‌های مالی</h1>
+        <p class="page-subtitle">تحلیل درآمد و هزینهٔ {{ month_name }} {{ year }}</p>
+    </div>
+    <div class="page-actions">
+        <div class="segmented" role="tablist" aria-label="بازهٔ گزارش">
+            <a class="segmented__item" href="{% url 'dashboard:weekly' %}">هفتگی</a>
+            <a class="segmented__item is-active" href="{% url 'pages:reports' %}">ماهانه</a>
+        </div>
+    </div>
+</div>
+
+<form method="get" class="card filter-bar">
+    <div class="filter-grid">
+        <div class="filter-field">
+            <label for="year">سال</label>
+            <input type="number" id="year" name="year" value="{{ year }}">
+        </div>
+        <div class="filter-field">
+            <label for="month">ماه</label>
+            <select id="month" name="month">
+                {% for value, label in month_choices %}
+                <option value="{{ value }}" {% if month == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn--primary">اعمال</button>
+        </div>
+    </div>
+</form>
+
+<div class="range-chip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path>
+    </svg>
+    {{ month_name }} {{ year }} — از {{ start_date|jalali }} تا {{ end_date|jalali }}
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card stat-card--success">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مجموع درآمد</span>
+            <span class="stat-card__value">{{ total_income|money }} <small>تومان</small></span>
+        </div>
+    </div>
+    <div class="stat-card stat-card--danger">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مجموع هزینه</span>
+            <span class="stat-card__value">{{ total_expense|money }} <small>تومان</small></span>
+        </div>
+    </div>
+    <div class="stat-card {% if net >= 0 %}stat-card--info{% else %}stat-card--warning{% endif %}">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مانده (تراز)</span>
+            <span class="stat-card__value">{{ net|money }} <small>تومان</small></span>
+        </div>
+    </div>
+    <div class="stat-card stat-card--primary">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path>
+                <path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">تعداد تراکنش</span>
+            <span class="stat-card__value">{{ transaction_count }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="content-grid content-grid--3">
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">درآمد در برابر هزینه</h2>
+                <p class="card__subtitle">مقایسهٔ کلی این ماه</p>
+            </div>
+        </div>
+        <div class="chart-wrap">
+            <canvas data-chart="compare" data-income="{{ total_income }}" data-expense="{{ total_expense }}"></canvas>
+        </div>
+    </section>
+
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">ترکیب هزینه‌ها</h2>
+                <p class="card__subtitle">سهم هر دسته از هزینه</p>
+            </div>
+        </div>
+        {% if expense_breakdown %}
+        <div class="chart-wrap"><canvas data-chart="doughnut" data-series="expense-data"></canvas></div>
+        {% else %}
+        <div class="chart-empty">هزینه‌ای در این بازه ثبت نشده است.</div>
+        {% endif %}
+    </section>
+
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">ترکیب درآمدها</h2>
+                <p class="card__subtitle">سهم هر دسته از درآمد</p>
+            </div>
+        </div>
+        {% if income_breakdown %}
+        <div class="chart-wrap"><canvas data-chart="doughnut" data-series="income-data"></canvas></div>
+        {% else %}
+        <div class="chart-empty">درآمدی در این بازه ثبت نشده است.</div>
+        {% endif %}
+    </section>
+</div>
+
+<div class="content-grid content-grid--2">
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">تفکیک هزینه‌ها</h2>
+                <p class="card__subtitle">بر اساس دسته‌بندی</p>
+            </div>
+        </div>
+        {% if expense_breakdown %}
+        <div class="report-breakdown">
+            {% for row in expense_breakdown %}
+            <div class="breakdown-row">
+                <div class="breakdown-row__head">
+                    <span class="breakdown-row__name">{{ row.name }}</span>
+                    <span class="breakdown-row__value amount-negative">{{ row.total|money }} <small>({{ row.percent }}٪)</small></span>
+                </div>
+                <div class="progress"><div class="progress__bar progress__bar--danger" style="width: {{ row.percent }}%"></div></div>
+                <span class="breakdown-row__meta">{{ row.count }} تراکنش</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% include "components/empty_state.html" with title="هزینه‌ای ثبت نشده" %}
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">تفکیک درآمدها</h2>
+                <p class="card__subtitle">بر اساس دسته‌بندی</p>
+            </div>
+        </div>
+        {% if income_breakdown %}
+        <div class="report-breakdown">
+            {% for row in income_breakdown %}
+            <div class="breakdown-row">
+                <div class="breakdown-row__head">
+                    <span class="breakdown-row__name">{{ row.name }}</span>
+                    <span class="breakdown-row__value amount-positive">{{ row.total|money }} <small>({{ row.percent }}٪)</small></span>
+                </div>
+                <div class="progress"><div class="progress__bar progress__bar--success" style="width: {{ row.percent }}%"></div></div>
+                <span class="breakdown-row__meta">{{ row.count }} تراکنش</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% include "components/empty_state.html" with title="درآمدی ثبت نشده" %}
+        {% endif %}
+    </section>
+</div>
+
+{{ expense_chart|json_script:"expense-data" }}
+{{ income_chart|json_script:"income-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/charts.js' %}"></script>
+{% endblock %}

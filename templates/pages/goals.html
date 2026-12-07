@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}اهداف مالی | مدیریت مالی شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>اهداف مالی</span></div>
+        <h1 class="page-title">اهداف مالی</h1>
+        <p class="page-subtitle">برای پس‌انداز و خریدهای بزرگ هدف تعیین کنید</p>
+    </div>
+</div>
+
+<section class="hero-card">
+    <div class="hero-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>
+        </svg>
+    </div>
+    <div class="hero-card__body">
+        <h2 class="hero-card__title">
+            اهداف پس‌انداز
+            <span class="badge badge--muted">به‌زودی</span>
+        </h2>
+        <p class="hero-card__text">
+            به‌زودی می‌توانید برای اهدافی مثل سفر، خرید خودرو یا صندوق اضطراری مبلغ هدف مشخص کنید و پیشرفت پس‌انداز خود را به‌صورت خودکار دنبال کنید.
+        </p>
+        <div class="hero-card__actions">
+            <a class="btn btn--primary" href="{% url 'dashboard:monthly' %}">مشاهدهٔ گزارش ماهانه</a>
+            <a class="btn btn--secondary" href="{% url 'transactions:create' %}">ثبت درآمد</a>
+        </div>
+    </div>
+</section>
+
+<div class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"></path>
+                <path d="M2 9v1c0 1.1.9 2 2 2h1"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">هدف پس‌انداز</h3>
+        <p class="feature-card__text">مبلغ هدف و مهلت زمانی خود را مشخص کنید.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">پیشرفت خودکار</h3>
+        <p class="feature-card__text">درصد پیشرفت هر هدف را بدون محاسبهٔ دستی ببینید.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>
+            </svg>
+        </div>
+        <h3 class="feature-card__title">یادآور و مهلت</h3>
+        <p class="feature-card__text">برای رسیدن به هدف پیش از موعد، برنامه‌ریزی کنید.</p>
+    </div>
+</div>
+{% endblock %}

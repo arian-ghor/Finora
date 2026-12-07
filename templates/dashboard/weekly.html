@@ -1,133 +1,297 @@
 {% extends "base.html" %}
-{% load jalali_tags %}
+{% load static jalali_tags %}
 
-{% block title %}داشبورد هفتگی{% endblock %}
+{% block title %}داشبورد هفتگی | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>داشبورد هفتگی</h2>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>داشبورد</span></div>
+        <h1 class="page-title">داشبورد</h1>
+        <p class="page-subtitle">نمای کلی وضعیت مالی شما در این هفته</p>
+    </div>
+    <div class="page-actions">
+        <div class="segmented" role="tablist" aria-label="بازهٔ داشبورد">
+            <a class="segmented__item is-active" href="{% url 'dashboard:weekly' %}">هفتگی</a>
+            <a class="segmented__item" href="{% url 'dashboard:monthly' %}">ماهانه</a>
+        </div>
+    </div>
+</div>
 
-<form method="get" class="filters">
-    <label>سال: <input type="number" name="year" value="{{ year }}"></label>
-    <label>تاریخ در هفته: <input type="text" name="week_date" class="jalali-date-input" value="{{ week_date }}"></label>
-    <button type="submit">نمایش</button>
+<form method="get" class="card filter-bar">
+    <div class="filter-grid">
+        <div class="filter-field">
+            <label for="year">سال</label>
+            <input type="number" id="year" name="year" value="{{ year }}">
+        </div>
+        <div class="filter-field">
+            <label for="week_date">تاریخ در هفته</label>
+            <input type="text" id="week_date" name="week_date" class="jalali-date-input" value="{{ week_date }}" autocomplete="off">
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn--primary">نمایش</button>
+        </div>
+    </div>
 </form>
-<p>هفته {{ week }} — بازه {{ start_date|jalali }} تا {{ end_date|jalali }}</p>
 
-<div class="summary-box">
-    <p><strong>مجموع درآمد:</strong> <span class="positive">{{ total_income|money }}</span></p>
-    <p><strong>مجموع هزینه:</strong> <span class="negative">{{ total_expense|money }}</span></p>
-    <p><strong>خالص:</strong> {{ net|money }}</p>
-    <p><strong>تعداد تراکنش:</strong> {{ transaction_count }}</p>
-    <p><strong>مجموع موجودی کارت‌ها:</strong> {{ total_balance|money }}</p>
-    <p><strong>بیشترین هزینه:</strong>
-        {% if highest_expense_category %}
-        {{ highest_expense_category.name }} — <span class="negative">{{ highest_expense_category.total|money }}</span>
-        {% else %}—{% endif %}
-    </p>
-    <p><strong>بیشترین درآمد:</strong>
-        {% if highest_income_category %}
-        {{ highest_income_category.name }} — <span class="positive">{{ highest_income_category.total|money }}</span>
-        {% else %}—{% endif %}
-    </p>
+<div class="range-chip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path>
+    </svg>
+    هفته {{ week }} — از {{ start_date|jalali }} تا {{ end_date|jalali }}
 </div>
 
-<h3>موجودی هر کارت</h3>
-<table>
-    <thead><tr><th>کارت</th><th>موجودی</th></tr></thead>
-    <tbody>
-        {% for c in cards %}
-        <tr><td>{{ c.title }}</td><td>{{ c.balance|money }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="stat-grid">
+    <div class="stat-card stat-card--primary">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">موجودی کل</span>
+            <span class="stat-card__value">{{ total_balance|money }} <small>تومان</small></span>
+            <span class="stat-card__hint">{{ cards|length }} کارت فعال</span>
+        </div>
+    </div>
 
-<h3>هزینه بر اساس دسته</h3>
-<table>
-    <thead><tr><th>دسته</th><th>مبلغ</th><th>تعداد</th></tr></thead>
-    <tbody>
-        {% for row in expense_breakdown %}
-        <tr><td>{{ row.name }}</td><td>{{ row.total|money }}</td><td>{{ row.count }}</td></tr>
-        {% empty %}
-        <tr><td colspan="3">داده‌ای نیست</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+    <div class="stat-card stat-card--success">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مجموع درآمد</span>
+            <span class="stat-card__value">{{ total_income|money }} <small>تومان</small></span>
+            <span class="stat-card__hint">{{ transaction_count }} تراکنش</span>
+        </div>
+    </div>
 
-<div class="chart-container">
-    <canvas id="expenseChart"></canvas>
+    <div class="stat-card stat-card--danger">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مجموع هزینه</span>
+            <span class="stat-card__value">{{ total_expense|money }} <small>تومان</small></span>
+            {% if highest_expense_category %}
+            <span class="stat-card__hint">بیشترین: {{ highest_expense_category.name }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="stat-card {% if net >= 0 %}stat-card--info{% else %}stat-card--warning{% endif %}">
+        <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+        </span>
+        <div class="stat-card__body">
+            <span class="stat-card__label">مانده (خالص)</span>
+            <span class="stat-card__value">{{ net|money }} <small>تومان</small></span>
+            <span class="stat-card__hint">{% if net >= 0 %}عملکرد مثبت{% else %}کسری در این دوره{% endif %}</span>
+        </div>
+    </div>
 </div>
 
-<h3>درآمد بر اساس دسته</h3>
-<table>
-    <thead><tr><th>دسته</th><th>مبلغ</th><th>تعداد</th></tr></thead>
-    <tbody>
-        {% for row in income_breakdown %}
-        <tr><td>{{ row.name }}</td><td>{{ row.total|money }}</td><td>{{ row.count }}</td></tr>
-        {% empty %}
-        <tr><td colspan="3">داده‌ای نیست</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="content-grid content-grid--3">
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">درآمد در برابر هزینه</h2>
+                <p class="card__subtitle">مقایسهٔ کلی این دوره</p>
+            </div>
+        </div>
+        <div class="chart-wrap">
+            <canvas data-chart="compare" data-income="{{ total_income }}" data-expense="{{ total_expense }}"></canvas>
+        </div>
+    </section>
 
-<div class="chart-container">
-    <canvas id="incomeChart"></canvas>
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">هزینه بر اساس دسته</h2>
+                <p class="card__subtitle">سهم هر دسته از هزینه‌ها</p>
+            </div>
+        </div>
+        {% if expense_breakdown %}
+        <div class="chart-wrap"><canvas data-chart="doughnut" data-series="expense-data"></canvas></div>
+        {% else %}
+        <div class="chart-empty">هزینه‌ای در این دوره ثبت نشده است.</div>
+        {% endif %}
+    </section>
+
+    <section class="card chart-card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">درآمد بر اساس دسته</h2>
+                <p class="card__subtitle">سهم هر دسته از درآمدها</p>
+            </div>
+        </div>
+        {% if income_breakdown %}
+        <div class="chart-wrap"><canvas data-chart="doughnut" data-series="income-data"></canvas></div>
+        {% else %}
+        <div class="chart-empty">درآمدی در این دوره ثبت نشده است.</div>
+        {% endif %}
+    </section>
 </div>
 
-<h3>تراکنش‌های اخیر</h3>
-<table>
-    <thead><tr><th>تاریخ</th><th>عنوان</th><th>کارت</th><th>مبلغ</th></tr></thead>
-    <tbody>
-        {% for tx in recent_transactions %}
-        <tr>
-            <td>{{ tx.transaction_date|jalali }}</td>
-            <td>{{ tx.title }}{% if tx.transaction_kind == 'transfer' %} (انتقال){% endif %}</td>
-            <td>{{ tx.card.title }}</td>
-            <td>{% if tx.amount > 0 %}+{% endif %}{{ tx.amount|money }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="content-grid content-grid--main-side">
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">تراکنش‌های اخیر</h2>
+                <p class="card__subtitle">آخرین تراکنش‌های ثبت‌شده</p>
+            </div>
+            <a class="link" href="{% url 'transactions:list' %}">مشاهدهٔ همه</a>
+        </div>
+        {% if recent_transactions %}
+        <div class="table-wrap">
+            <table class="table table--responsive">
+                <thead>
+                    <tr>
+                        <th>تاریخ</th>
+                        <th>عنوان</th>
+                        <th>کارت</th>
+                        <th>مبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in recent_transactions %}
+                    <tr>
+                        <td data-label="تاریخ">{{ tx.transaction_date|jalali }}</td>
+                        <td data-label="عنوان">
+                            <span class="tx-title">
+                                {{ tx.title }}
+                                {% if tx.transaction_kind == 'transfer' %}<span class="tx-type">انتقال</span>{% endif %}
+                            </span>
+                        </td>
+                        <td data-label="کارت">{{ tx.card.title }}</td>
+                        <td data-label="مبلغ" class="cell-amount {% if tx.amount > 0 %}amount-positive{% else %}amount-negative{% endif %}">
+                            {% if tx.amount > 0 %}+{% endif %}{{ tx.amount|money }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        {% include "components/empty_state.html" with title="هنوز تراکنشی ثبت نشده" text="اولین درآمد یا هزینهٔ خود را ثبت کنید تا اینجا نمایش داده شود." %}
+        {% endif %}
+    </section>
+
+    <aside class="stack">
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">کارت‌های بانکی</h2>
+                    <p class="card__subtitle">موجودی هر کارت</p>
+                </div>
+                <a class="link" href="{% url 'banking:card_list' %}">مدیریت</a>
+            </div>
+            <div class="stack stack--sm">
+                {% for c in cards %}
+                <a class="mini-card" href="{% url 'banking:card_detail' c.pk %}">
+                    <span class="mini-card__meta">
+                        <span class="mini-card__name">{{ c.title }}</span>
+                        <span class="mini-card__sub">{{ c.bank_name|default:"نقدی" }}</span>
+                    </span>
+                    <span class="mini-card__amount">{{ c.balance|money }}</span>
+                </a>
+                {% empty %}
+                <p class="muted">کارتی ثبت نشده است.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">پیشرفت بودجهٔ ماهانه</h2>
+                    <p class="card__subtitle">پس از فعال‌سازی ماژول بودجه</p>
+                </div>
+                <span class="badge badge--soon">به‌زودی</span>
+            </div>
+            <div class="budget-preview">
+                <div class="budget-preview__row">
+                    <span class="muted">هزینه‌های این دوره</span>
+                    <span class="budget-preview__amount">{{ total_expense|money }} تومان</span>
+                </div>
+                <div class="progress"><div class="progress__bar" style="width: 0%"></div></div>
+                <p class="budget-preview__note">با فعال‌شدن بودجه‌بندی، سقف هزینه‌ها و هشدار عبور از بودجه اینجا نمایش داده می‌شود.</p>
+                <a class="btn btn--sm btn--secondary btn--block" href="{% url 'pages:budget' %}">مشاهدهٔ بودجه‌بندی</a>
+            </div>
+        </section>
+    </aside>
+</div>
+
+<div class="content-grid content-grid--2">
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">هزینه بر اساس دسته</h2>
+                <p class="card__subtitle">ریز هزینه‌ها در این دوره</p>
+            </div>
+        </div>
+        {% if expense_breakdown %}
+        <div class="table-wrap">
+            <table class="table table--responsive">
+                <thead><tr><th>دسته</th><th>مبلغ</th><th>تعداد</th></tr></thead>
+                <tbody>
+                    {% for row in expense_breakdown %}
+                    <tr>
+                        <td data-label="دسته">{{ row.name }}</td>
+                        <td data-label="مبلغ" class="cell-amount amount-negative">{{ row.total|money }}</td>
+                        <td data-label="تعداد">{{ row.count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        {% include "components/empty_state.html" with title="داده‌ای برای هزینه‌ها نیست" %}
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">درآمد بر اساس دسته</h2>
+                <p class="card__subtitle">ریز درآمدها در این دوره</p>
+            </div>
+        </div>
+        {% if income_breakdown %}
+        <div class="table-wrap">
+            <table class="table table--responsive">
+                <thead><tr><th>دسته</th><th>مبلغ</th><th>تعداد</th></tr></thead>
+                <tbody>
+                    {% for row in income_breakdown %}
+                    <tr>
+                        <td data-label="دسته">{{ row.name }}</td>
+                        <td data-label="مبلغ" class="cell-amount amount-positive">{{ row.total|money }}</td>
+                        <td data-label="تعداد">{{ row.count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        {% include "components/empty_state.html" with title="داده‌ای برای درآمدها نیست" %}
+        {% endif %}
+    </section>
+</div>
+
+{{ expense_chart|json_script:"expense-data" }}
+{{ income_chart|json_script:"income-data" }}
 {% endblock %}
 
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script>
-(function () {
-    var expenseData = {{ expense_chart|safe }};
-    var incomeData = {{ income_chart|safe }};
-    var chartOptions = {
-        responsive: true,
-        plugins: { legend: { display: false } },
-        scales: {
-            y: {
-                ticks: {
-                    callback: function (value) {
-                        return Number(value).toLocaleString('en-US');
-                    }
-                }
-            }
-        }
-    };
-    if (expenseData.length) {
-        new Chart(document.getElementById('expenseChart'), {
-            type: 'bar',
-            data: {
-                labels: expenseData.map(function (d) { return d.label; }),
-                datasets: [{ label: 'هزینه', data: expenseData.map(function (d) { return d.value; }), backgroundColor: '#cc6666' }]
-            },
-            options: chartOptions
-        });
-    }
-    if (incomeData.length) {
-        new Chart(document.getElementById('incomeChart'), {
-            type: 'bar',
-            data: {
-                labels: incomeData.map(function (d) { return d.label; }),
-                datasets: [{ label: 'درآمد', data: incomeData.map(function (d) { return d.value; }), backgroundColor: '#66aa66' }]
-            },
-            options: chartOptions
-        });
-    }
-})();
-</script>
+<script src="{% static 'js/charts.js' %}"></script>
 {% endblock %}

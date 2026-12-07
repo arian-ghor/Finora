@@ -1,14 +1,41 @@
 {% extends "base.html" %}
 
-{% block title %}ورود{% endblock %}
+{% block title %}ورود | مدیریت مالی شخصی{% endblock %}
 
-{% block content %}
-<div class="login-box">
-    <h2>ورود به سیستم</h2>
-    <form method="post">
+{% block auth_content %}
+<div class="auth-card">
+    <div class="auth-brand">
+        <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>
+        </span>
+    </div>
+    <h1 class="auth-title">ورود به حساب</h1>
+    <p class="auth-sub">برای مشاهدهٔ داشبورد مالی خود وارد شوید</p>
+
+    <form class="auth-form" method="post" novalidate>
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">ورود</button>
+
+        {% if form.non_field_errors %}
+        <div class="callout callout--danger" role="alert">
+            {% for error in form.non_field_errors %}
+            <span>{{ error }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+            {% include "components/form_field.html" with field=field %}
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--block">ورود</button>
+        </div>
     </form>
+
+    <p class="auth-foot">مدیریت مالی شخصی — امن، ساده و حرفه‌ای</p>
 </div>
 {% endblock %}

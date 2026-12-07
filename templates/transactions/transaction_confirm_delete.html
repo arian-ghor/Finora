@@ -1,19 +1,35 @@
 {% extends "base.html" %}
 {% load jalali_tags %}
 
-{% block title %}حذف تراکنش{% endblock %}
+{% block title %}حذف تراکنش | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>حذف تراکنش</h2>
-<p>آیا از حذف این تراکنش مطمئن هستید؟</p>
-<div class="summary-box">
-    <p>عنوان: {{ object.title }}</p>
-    <p>مبلغ: {{ object.amount|money }}</p>
-    <p>تاریخ: {{ object.transaction_date|jalali }}</p>
+<div class="confirm-wrap">
+    <div class="card confirm-card">
+        <div class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M10 11v6"></path><path d="M14 11v6"></path>
+            </svg>
+        </div>
+        <h1 class="confirm-title">حذف تراکنش</h1>
+        <p class="confirm-text">آیا از حذف این تراکنش مطمئن هستید؟ این عمل قابل بازگشت نیست.</p>
+
+        <div class="confirm-details">
+            <div class="confirm-details__row"><span>عنوان</span><span>{{ object.title }}</span></div>
+            <div class="confirm-details__row"><span>مبلغ</span><span>{{ object.amount|money }} تومان</span></div>
+            <div class="confirm-details__row"><span>تاریخ</span><span>{{ object.transaction_date|jalali }}</span></div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="confirm-actions">
+                <button type="submit" class="btn btn--danger">بله، حذف شود</button>
+                <a class="btn btn--ghost" href="{% url 'transactions:list' %}">انصراف</a>
+            </div>
+        </form>
+    </div>
 </div>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">بله، حذف شود</button>
-    <a class="btn" href="{% url 'transactions:list' %}">انصراف</a>
-</form>
 {% endblock %}

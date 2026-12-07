@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}دستیار هوشمند مالی | مدیریت مالی شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>دستیار هوشمند</span></div>
+        <h1 class="page-title">دستیار هوشمند مالی</h1>
+        <p class="page-subtitle">پاسخ سریع به سؤال‌های مالی شما</p>
+    </div>
+</div>
+
+<div class="content-grid content-grid--main-side">
+    <section class="card">
+        <div class="card__header">
+            <div class="card__heading">
+                <h2 class="card__title">گفتگو با دستیار <span class="badge badge--muted">به‌زودی</span></h2>
+                <p class="card__subtitle">نمونه‌ای از گفتگویی که به‌زودی در دسترس خواهد بود</p>
+            </div>
+        </div>
+        <div class="chat-preview">
+            <div class="chat-bubble chat-bubble--bot">
+                سلام! من دستیار مالی شما هستم. می‌توانم دربارهٔ الگوی خرج‌کرد، پس‌انداز و بودجه‌بندی راهنمایی‌تان کنم.
+            </div>
+            <div class="chat-bubble chat-bubble--user">
+                این ماه بیشترین هزینه‌ام مربوط به چه دسته‌ای بوده؟
+            </div>
+            <div class="chat-bubble chat-bubble--bot">
+                بیشترین هزینهٔ شما در دستهٔ «خوراک» بوده است. با تعیین بودجهٔ ماهانه برای این دسته می‌توانید بهتر آن را کنترل کنید.
+            </div>
+        </div>
+        <div class="chat-input-preview">
+            <input type="text" placeholder="سؤال خود را بنویسید…" disabled aria-label="ورودی گفتگو">
+            <button type="button" class="btn btn--primary btn--sm" disabled>ارسال</button>
+        </div>
+        <div class="chat-prompts">
+            <span class="chat-prompt">خلاصهٔ هزینه‌های این ماه</span>
+            <span class="chat-prompt">چطور بیشتر پس‌انداز کنم؟</span>
+            <span class="chat-prompt">پیشنهاد بودجه</span>
+        </div>
+    </section>
+
+    <aside class="stack">
+        <div class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">به‌زودی چه می‌تواند بکند؟</h2>
+                </div>
+            </div>
+            <div class="info-list">
+                <div class="info-row"><span class="info-row__label">تحلیل الگوی خرج‌کرد</span><span class="badge badge--muted">به‌زودی</span></div>
+                <div class="info-row"><span class="info-row__label">پیشنهاد بودجه</span><span class="badge badge--muted">به‌زودی</span></div>
+                <div class="info-row"><span class="info-row__label">پاسخ به سؤال‌های مالی</span><span class="badge badge--muted">به‌زودی</span></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">در این فاصله</h2>
+                </div>
+            </div>
+            <p class="text-muted" style="font-size:0.86rem; margin-bottom: var(--space-3);">از داشبورد و گزارش‌ها برای بررسی وضعیت مالی خود استفاده کنید.</p>
+            <div class="stack stack--sm">
+                <a class="btn btn--secondary btn--block" href="{% url 'dashboard:weekly' %}">داشبورد هفتگی</a>
+                <a class="btn btn--secondary btn--block" href="{% url 'pages:reports' %}">گزارش‌های مالی</a>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}

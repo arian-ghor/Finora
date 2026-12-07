@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}تنظیمات | مدیریت مالی شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb"><span>تنظیمات</span></div>
+        <h1 class="page-title">تنظیمات</h1>
+        <p class="page-subtitle">ظاهر برنامه و اطلاعات حساب خود را مدیریت کنید</p>
+    </div>
+</div>
+
+<div class="settings-grid">
+    <div class="settings-col">
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">ظاهر برنامه</h2>
+                    <p class="card__subtitle">حالت نمایش را انتخاب کنید؛ انتخاب شما ذخیره می‌شود.</p>
+                </div>
+            </div>
+            <div class="theme-options">
+                <button type="button" class="theme-option" data-theme-set="light" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    روشن
+                </button>
+                <button type="button" class="theme-option" data-theme-set="dark" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    تاریک
+                </button>
+                <button type="button" class="theme-option" data-theme-set="system" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                        <path d="M8 21h8"></path><path d="M12 17v4"></path>
+                    </svg>
+                    سیستم
+                </button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">اطلاعات حساب</h2>
+                </div>
+            </div>
+            <div class="info-list">
+                <div class="info-row">
+                    <span class="info-row__label">نام کاربری</span>
+                    <span class="info-row__value">{{ request.user.username }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-row__label">ایمیل</span>
+                    <span class="info-row__value">{{ request.user.email|default:"ثبت نشده" }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-row__label">نام</span>
+                    <span class="info-row__value">{{ request.user.get_full_name|default:"—" }}</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="settings-col">
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">دربارهٔ برنامه</h2>
+                </div>
+            </div>
+            <p class="muted" style="font-size:0.88rem; line-height:1.9;">
+                مدیریت مالی شخصی ابزاری برای ثبت درآمد و هزینه، مدیریت کارت‌ها، انتقال بین حساب‌ها و مشاهدهٔ گزارش‌های مالی به‌صورت هفتگی و ماهانه است. داده‌های شما فقط برای حساب کاربری خودتان نمایش داده می‌شود.
+            </p>
+            <div class="info-list" style="margin-top: var(--space-3);">
+                <div class="info-row">
+                    <span class="info-row__label">نسخه</span>
+                    <span class="info-row__value">۱٫۰</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-row__label">تقویم</span>
+                    <span class="info-row__value">شمسی</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <div class="card__heading">
+                    <h2 class="card__title">خروج از حساب</h2>
+                    <p class="card__subtitle">برای پایان دادن به نشست فعلی خارج شوید.</p>
+                </div>
+            </div>
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--danger">خروج از حساب</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

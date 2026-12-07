@@ -1,32 +1,63 @@
 {% extends "base.html" %}
 
-{% block title %}دسته‌بندی‌ها{% endblock %}
+{% block title %}دسته‌بندی‌ها | مدیریت مالی شخصی{% endblock %}
 
 {% block content %}
-<h2>دسته‌بندی‌ها</h2>
-<p><a class="btn" href="{% url 'transactions:category_create' %}">+ دسته جدید</a></p>
+<div class="page-header">
+    <div class="page-header__text">
+        <div class="breadcrumb">
+            <a href="{% url 'transactions:list' %}">تراکنش‌ها</a>
+            <span>/</span>
+            <span>دسته‌بندی‌ها</span>
+        </div>
+        <h1 class="page-title">دسته‌بندی‌ها</h1>
+        <p class="page-subtitle">دسته‌های درآمد و هزینهٔ خود را سازمان‌دهی کنید</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn--primary" href="{% url 'transactions:category_create' %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path><path d="M5 12h14"></path>
+            </svg>
+            دستهٔ جدید
+        </a>
+    </div>
+</div>
 
-<table>
-    <thead>
-        <tr>
-            <th>نام</th>
-            <th>نوع</th>
-            <th>عملیات</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for cat in categories %}
-        <tr>
-            <td>{{ cat.name }}</td>
-            <td>{{ cat.get_category_type_display }}</td>
-            <td>
-                <a href="{% url 'transactions:category_edit' cat.pk %}">ویرایش</a>
-                <a href="{% url 'transactions:category_delete' cat.pk %}">حذف</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="3">دسته‌بندی وجود ندارد.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="card">
+    {% if categories %}
+    <div class="table-wrap">
+        <table class="table table--responsive">
+            <thead>
+                <tr>
+                    <th>نام</th>
+                    <th>نوع</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td data-label="نام">{{ cat.name }}</td>
+                    <td data-label="نوع">
+                        {% if cat.category_type == 'income' %}
+                        <span class="badge badge--income">درآمد</span>
+                        {% else %}
+                        <span class="badge badge--expense">هزینه</span>
+                        {% endif %}
+                    </td>
+                    <td data-label="عملیات">
+                        <div class="cell-actions">
+                            <a href="{% url 'transactions:category_edit' cat.pk %}">ویرایش</a>
+                            <a class="is-danger" href="{% url 'transactions:category_delete' cat.pk %}">حذف</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% include "components/empty_state.html" with title="دسته‌بندی‌ای وجود ندارد" text="برای سازمان‌دهی تراکنش‌ها، اولین دستهٔ خود را ایجاد کنید." %}
+    {% endif %}
+</div>
 {% endblock %}

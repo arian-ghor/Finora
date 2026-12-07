@@ -9,4 +9,5 @@ urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
     path("", include("banking.urls")),
     path("", include("transactions.urls")),
+    path("", include("pages.urls")),
 ]

@@ -1,5 +1,3 @@
-import json
-
 from django.contrib import messages
 from django.views.generic import TemplateView
 
@@ -72,12 +70,12 @@ class WeeklyDashboardView(UserOwnedMixin, TemplateView):
         ctx["income_breakdown"] = income_breakdown
         ctx["highest_expense_category"] = highest_category(expense_breakdown)
         ctx["highest_income_category"] = highest_category(income_breakdown)
-        ctx["expense_chart"] = json.dumps(
-            [{"label": r["name"], "value": float(r["total"])} for r in expense_breakdown]
-        )
-        ctx["income_chart"] = json.dumps(
-            [{"label": r["name"], "value": float(r["total"])} for r in income_breakdown]
-        )
+        ctx["expense_chart"] = [
+            {"label": r["name"], "value": float(r["total"])} for r in expense_breakdown
+        ]
+        ctx["income_chart"] = [
+            {"label": r["name"], "value": float(r["total"])} for r in income_breakdown
+        ]
         ctx["recent_transactions"] = (
             Transaction.objects.filter(user=user)
             .select_related("card", "category")
@@ -124,12 +122,12 @@ class MonthlyDashboardView(UserOwnedMixin, TemplateView):
         ctx["income_breakdown"] = income_breakdown
         ctx["highest_expense_category"] = highest_category(expense_breakdown)
         ctx["highest_income_category"] = highest_category(income_breakdown)
-        ctx["expense_chart"] = json.dumps(
-            [{"label": r["name"], "value": float(r["total"])} for r in expense_breakdown]
-        )
-        ctx["income_chart"] = json.dumps(
-            [{"label": r["name"], "value": float(r["total"])} for r in income_breakdown]
-        )
+        ctx["expense_chart"] = [
+            {"label": r["name"], "value": float(r["total"])} for r in expense_breakdown
+        ]
+        ctx["income_chart"] = [
+            {"label": r["name"], "value": float(r["total"])} for r in income_breakdown
+        ]
         ctx["cards"] = BankCard.objects.filter(user=user)
         ctx["total_balance"] = sum(c.balance for c in ctx["cards"])
         return ctx
