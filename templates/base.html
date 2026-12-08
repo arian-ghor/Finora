@@ -1,31 +1,31 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark light">
     <title>{% block title %}مدیریت مالی شخصی{% endblock %}</title>
 
     <script>
         (function () {
             try {
-                var mode = localStorage.getItem("fin-theme") || "system";
-                var dark = mode === "dark" ||
-                    (mode === "system" && window.matchMedia &&
-                        window.matchMedia("(prefers-color-scheme: dark)").matches);
+                var stored = localStorage.getItem("fin-theme");
+                var theme = (stored === "light") ? "light" : "dark";
                 var root = document.documentElement;
-                root.setAttribute("data-theme", dark ? "dark" : "light");
-                root.setAttribute("data-theme-mode", mode);
+                root.setAttribute("data-theme", theme);
+                root.setAttribute("data-theme-mode", theme);
+                var meta = document.querySelector('meta[name="color-scheme"]');
+                if (meta) meta.setAttribute("content", theme);
             } catch (e) { /* no-op */ }
         })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=lux-gold-2">
     <link rel="stylesheet" href="https://unpkg.com/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
     {% block extra_head %}{% endblock %}
 </head>

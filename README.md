@@ -1,272 +1,243 @@
-# Personal Finance Manager | مدیریت مالی شخصی
+# فینورا | سامانه مدیریت امور مالی شخصی
 
-> **Bootcamp project | پروژه بوت‌کمپ**
->
-> This repository is part of a specialized AI training bootcamp for programmers. You receive a working Django application with a deliberately simple interface. **Your goal is to use AI coding tools to design and redesign its appearance and user experience.**
->
-> این پروژه بخشی از **بوت‌کمپ تخصصی آموزش هوش مصنوعی به برنامه‌نویسان** است. شما این برنامه Django آماده را دریافت می‌کنید و **هدف این است که با استفاده از هوش مصنوعی، ظاهر و تجربه کاربری آن را طراحی کنید.**
+<p align="center">
+  <strong>مدیریت هوشمندانه پول، با طراحی زیبا و تجربه‌ای متفاوت</strong>
+</p>
 
-## Choose a language | انتخاب زبان
-
-- [🇬🇧 English](#english)
-- [🇮🇷 فارسی](#فارسی)
+<p align="center">
+  <strong>FINORA</strong> · Personal Finance Manager
+</p>
 
 ---
 
-<a id="english"></a>
+## 🌟 معرفی پروژه
 
-## 🇬🇧 English
+**فینورا (Finora)** یک سامانه تحت وب برای مدیریت امور مالی شخصی است که با استفاده از فریم‌ورک Django و زبان برنامه‌نویسی Python توسعه داده شده است.
 
-### About the project
+این سامانه با هدف ساده‌تر کردن مدیریت درآمدها، هزینه‌ها، حساب‌های بانکی، تراکنش‌ها و گزارش‌های مالی طراحی شده است.
 
-Personal Finance Manager is a Persian, right-to-left Django web application for recording and reviewing personal financial activity. It provides a simple interface for managing bank cards, income, expenses, transfers, and financial reports. Dates are displayed and entered using the Jalali calendar.
+فینورا علاوه بر امکانات مدیریت مالی، دارای رابط کاربری مدرن، مینیمال و لوکس است که با ترکیب رنگ مشکی و طلایی، تجربه‌ای متفاوت و حرفه‌ای را ارائه می‌دهد.
 
-As a bootcamp exercise, the backend and core features are ready to run locally; the intentionally plain interface is your canvas for AI-assisted UI and UX design.
+## 📸 تصاویر محیط برنامه
 
-### Features
+فینورا از دو حالت نمایش تاریک و روشن پشتیبانی می‌کند.
 
-- User authentication
-- Separate financial data for each user
-- Bank card and cash-wallet management
-- Income and expense registration
-- Custom income and expense categories
-- Transfers between cards and cash
-- Automatic card-balance calculation
-- Weekly and monthly financial dashboards
-- Income and expense summaries by category
-- Recent transaction lists and financial charts
-- Jalali date input and display
-- Responsive right-to-left interface
-- Demo-data generation for quick evaluation
+### 🖤 داشبورد – تم تاریک
 
-### Requirements
+![Finora Dashboard Dark Mode](screenshots/dashboard-dark.png)
 
-- Python 3.10 or newer
+### 🤍 صفحه تراکنش‌ها – تم روشن
+
+![Finora Transactions Light Mode](screenshots/transactions-light.png)
+
+## 🎨 بازطراحی رابط کاربری و تجربه کاربری
+
+یکی از مهم‌ترین بخش‌های توسعه فینورا، بازطراحی گسترده رابط کاربری و تجربه کاربری (UI/UX) بوده است.
+
+هدف این بازطراحی، ایجاد محیطی مدرن، یکپارچه، زیبا و کاربردی بوده است.
+
+### 🖤 تم تاریک (Dark Mode)
+
+- استفاده از پس‌زمینه مشکی و رنگ‌های تیره.
+- استفاده از رنگ طلایی برای تأکید بر عناصر مهم.
+- استفاده از رنگ‌های روشن برای افزایش خوانایی.
+- طراحی هماهنگ کارت‌ها، جدول‌ها، فرم‌ها و منوها.
+- انتخاب تم تاریک به‌عنوان حالت پیش‌فرض کاربران جدید.
+
+### 🤍 تم روشن (Light Mode)
+
+- استفاده از پس‌زمینه سفید و رنگ‌های روشن.
+- استفاده از جزئیات و المان‌های طلایی.
+- طراحی ساده، خلوت و مینیمال.
+- حفظ خوانایی و هماهنگی تمام اجزای رابط کاربری.
+
+### ⚙️ مدیریت و شخصی‌سازی تم
+
+- امکان تغییر بین حالت روشن و تاریک.
+- ذخیره خودکار انتخاب کاربر در مرورگر.
+- حفظ تم انتخاب‌شده پس از بارگذاری مجدد صفحه.
+- اعمال هماهنگ تغییرات تم در صفحات مختلف.
+- انتقال نرم و روان هنگام تغییر حالت نمایش.
+
+## 🖥️ بهبود طراحی صفحات
+
+- بازطراحی داشبورد اصلی.
+- طراحی نوار کناری مدرن برای دسترسی سریع به بخش‌ها.
+- بازطراحی نوار بالایی و منوهای ناوبری.
+- بهبود چیدمان و ساختار صفحات.
+- ایجاد هماهنگی بصری بین تمام بخش‌های سامانه.
+- بهبود نمایش اطلاعات در اندازه‌های مختلف صفحه‌نمایش.
+
+## 📊 بازطراحی داشبورد مالی
+
+- طراحی مجدد کارت‌های آماری.
+- بهبود نمایش موجودی حساب‌ها.
+- نمایش بهتر اطلاعات درآمد و هزینه.
+- بهبود نمایش خلاصه وضعیت مالی.
+- بازطراحی جدول‌ها و فهرست تراکنش‌ها.
+- بهبود نمایش نمودارها و اطلاعات آماری.
+
+## 💳 حساب‌های بانکی و تراکنش‌ها
+
+- بازطراحی کارت‌های حساب بانکی.
+- بهبود ظاهر فرم‌های ثبت تراکنش.
+- بهبود نمایش درآمدها و هزینه‌ها.
+- طراحی هماهنگ برای بخش انتقال وجه.
+- بهبود فیلترها و دسته‌بندی اطلاعات.
+- افزایش خوانایی اطلاعات مالی.
+
+## 📈 نمودارها و گزارش‌های مالی
+
+- بازطراحی ظاهر نمودارهای مالی.
+- هماهنگ‌سازی رنگ نمودارها با تم روشن و تاریک.
+- بهبود نمایش اطلاعات درآمد و هزینه.
+- افزایش خوانایی داده‌های آماری.
+- بهبود نمایش گزارش‌های مالی دوره‌ای.
+
+## 🔤 بهبود تایپوگرافی و خوانایی
+
+- بهبود سلسله‌مراتب عنوان‌ها و نوشته‌ها.
+- تنظیم اندازه و وزن متن‌ها.
+- بهبود فاصله‌گذاری و چیدمان نوشته‌ها.
+- افزایش خوانایی اطلاعات مالی.
+- ایجاد هماهنگی نوشتاری در صفحات مختلف.
+
+## ⚙️ تنظیمات و بخش‌های کاربری
+
+- بازطراحی صفحه تنظیمات.
+- اضافه شدن انتخابگر تم روشن و تاریک.
+- بهبود ظاهر فرم‌ها و کنترل‌های تنظیمات.
+- بازطراحی ظاهری صفحات ورود و احراز هویت.
+- بهبود تجربه کاربری در بخش‌های مختلف.
+
+## 🧩 معماری فایل‌های طراحی
+
+ساختار استایل‌دهی پروژه به شکل ماژولار سازمان‌دهی شده است:
+
+| فایل | توضیحات |
+|---|---|
+| `tokens.css` | تعریف رنگ‌ها و متغیرهای طراحی |
+| `base.css` | استایل‌های عمومی و پایه |
+| `components.css` | طراحی اجزای مشترک رابط کاربری |
+| `layout.css` | ساختار صفحات و نوارهای ناوبری |
+| `pages.css` | استایل اختصاصی صفحات |
+| `theme.js` | مدیریت و ذخیره تم انتخابی |
+| `charts.js` | مدیریت ظاهر و رنگ‌بندی نمودارها |
+
+## ✨ امکانات اصلی سامانه
+
+- ثبت‌نام، ورود و خروج کاربران.
+- جداسازی اطلاعات مالی هر کاربر.
+- مدیریت کارت‌های بانکی و موجودی نقدی.
+- ثبت درآمد و هزینه.
+- ایجاد و مدیریت دسته‌بندی‌های مالی.
+- انتقال وجه بین کارت‌ها و موجودی نقدی.
+- محاسبه خودکار موجودی کارت‌ها.
+- داشبورد مالی هفتگی و ماهانه.
+- نمایش خلاصه درآمد و هزینه بر اساس دسته‌بندی.
+- مشاهده تراکنش‌های اخیر.
+- نمایش نمودارهای مالی.
+- ورود و نمایش تاریخ شمسی.
+- رابط کاربری فارسی و راست‌چین.
+- طراحی واکنش‌گرا برای اندازه‌های مختلف صفحه‌نمایش.
+
+## 🛠️ فناوری‌های استفاده‌شده
+
+- **Python** – زبان برنامه‌نویسی اصلی
+- **Django** – فریم‌ورک توسعه وب
+- **HTML5** – ساختار صفحات
+- **CSS3** – طراحی و استایل‌دهی
+- **JavaScript** – تعاملات سمت کاربر
+- **SQLite** – پایگاه داده محلی
+- **Git & GitHub** – مدیریت نسخه و نگهداری کد
+
+---
+
+## 🚀 راه‌اندازی پروژه
+
+### پیش‌نیازها
+
+- Python نسخه 3.10 یا جدیدتر
 - Git
-- Internet access during dependency installation
+- دسترسی به اینترنت هنگام نصب وابستگی‌ها
 
-### Local setup
-
-Clone the repository and enter its directory:
+### ۱. دریافت پروژه
 
 ```bash
-git clone https://github.com/hadiMh/AiProMaxPersonalFinanceManager.git
-cd AiProMaxPersonalFinanceManager
+git clone https://github.com/arian-ghor/Finora.git
+cd Finora
 ```
 
-Create and activate a virtual environment.
+### ۲. ساخت محیط مجازی
 
-On macOS or Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-On Windows PowerShell:
+در ویندوز:
 
 ```powershell
 py -m venv .venv
-.venv\Scripts\Activate.ps1
 ```
 
-Install the dependencies:
+### ۳. نصب وابستگی‌ها
 
-```bash
-python -m pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-On macOS or Linux, if the `python` command is unavailable, use `python3` instead.
+### ۴. ایجاد جداول پایگاه داده
 
-Create the local database tables:
-
-```bash
-python manage.py migrate
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate
 ```
 
-Create a demo user and sample financial data:
+### ۵. ساخت اطلاعات آزمایشی
 
-```bash
-python manage.py seed_demo
+```powershell
+.\.venv\Scripts\python.exe manage.py seed_demo
 ```
 
-Run the development server:
+### ۶. اجرای پروژه
 
-```bash
-python manage.py runserver
+```powershell
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser and sign in with:
+پس از اجرای سرور، آدرس زیر را در مرورگر باز کنید:
+
+[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+### ۷. ورود به سامانه
+
+اطلاعات حساب آزمایشی:
 
 ```text
 Username: demo
 Password: demo1234
 ```
 
-Press `Ctrl+C` in the terminal to stop the server. Run `python manage.py runserver` again whenever you want to start the application later. Remember to activate the virtual environment first.
+## 🧪 اجرای تست‌ها
 
-### Run the tests
+برای اجرای تست‌های پروژه:
 
-```bash
-python manage.py test
+```powershell
+.\.venv\Scripts\python.exe manage.py test
 ```
 
-### Notes
+## 📝 نکات مهم
 
-- The project uses SQLite locally, so no separate database server is required.
-- The local `db.sqlite3` file is generated on your computer and is not committed to Git.
-- The Jalali date picker and dashboard charts load browser assets from public CDNs, so those interface elements require an internet connection.
-- This configuration is intended for learning and local development, not direct production deployment.
+- پروژه در حالت محلی از SQLite استفاده می‌کند و به نصب پایگاه داده جداگانه نیاز ندارد.
+- فایل `db.sqlite3` به‌صورت محلی روی سیستم ساخته می‌شود.
+- انتخابگر تاریخ شمسی و نمودارهای داشبورد برای دریافت برخی فایل‌های موردنیاز به اینترنت وابسته هستند.
+- نسخه فعلی برای توسعه و اجرای محلی آماده شده است و پیش از انتشار عمومی باید تنظیمات امنیتی و عملیاتی محیط تولید انجام شوند.
 
 ---
 
-<a id="فارسی"></a>
+## 🎯 چشم‌انداز طراحی
 
-<div dir="rtl" align="right">
+هدف فینورا، ترکیب مدیریت مالی کاربردی با یک تجربه بصری مدرن و حرفه‌ای است.
 
-<h2>🇮🇷 فارسی</h2>
+در این پروژه تلاش شده است رابط کاربری از یک محیط ساده به یک فضای مالی شیک، منظم، مینیمال و قابل استفاده تبدیل شود؛ در حالی که ساختار اصلی بک‌اند، مدل‌های پایگاه داده و منطق اصلی برنامه حفظ شده‌اند.
 
-<h3>معرفی پروژه</h3>
-
-<p>مدیریت مالی شخصی یک برنامه وب فارسی و راست‌چین است که با Django ساخته شده است. با استفاده از این برنامه می‌توانید فعالیت‌های مالی شخصی خود را ثبت و بررسی کنید؛ از مدیریت کارت‌های بانکی و موجودی نقدی گرفته تا ثبت درآمد، هزینه، انتقال وجه و مشاهده گزارش‌های مالی. ورود و نمایش تاریخ‌ها نیز بر اساس تقویم شمسی انجام می‌شود.</p>
-
-<p>در این بوت‌کمپ، بخش backend و امکانات اصلی آماده اجرا هستند؛ رابط کاربری عمداً ساده نگه داشته شده تا بتوانید با کمک هوش مصنوعی، ظاهر و تجربه کاربری آن را طراحی و بازطراحی کنید.</p>
-
-<h3>امکانات پروژه</h3>
-
-<ul>
-  <li>ورود و خروج کاربر</li>
-  <li>جداسازی کامل اطلاعات مالی هر کاربر</li>
-  <li>مدیریت کارت‌های بانکی و موجودی نقدی</li>
-  <li>ثبت درآمد و هزینه</li>
-  <li>ساخت و مدیریت دسته‌بندی‌های درآمد و هزینه</li>
-  <li>انتقال وجه بین کارت‌ها و موجودی نقدی</li>
-  <li>محاسبه خودکار موجودی هر کارت</li>
-  <li>داشبورد مالی هفتگی و ماهانه</li>
-  <li>نمایش خلاصه درآمد و هزینه بر اساس دسته‌بندی</li>
-  <li>نمایش تراکنش‌های اخیر و نمودارهای مالی</li>
-  <li>ورود و نمایش تاریخ شمسی</li>
-  <li>رابط راست‌چین و واکنش‌گرا</li>
-  <li>ساخت خودکار کاربر و اطلاعات نمایشی برای آزمایش سریع پروژه</li>
-</ul>
-
-<h3>پیش‌نیازها</h3>
-
-<ul>
-  <li>Python نسخه 3.10 یا جدیدتر</li>
-  <li>Git</li>
-  <li>دسترسی به اینترنت هنگام نصب وابستگی‌ها</li>
-</ul>
-
-<h3>راه‌اندازی روی سیستم شخصی</h3>
-
-<p>ابتدا مخزن پروژه را کلون کنید و وارد پوشه آن شوید:</p>
-
-</div>
-
-```bash
-git clone https://github.com/hadiMh/AiProMaxPersonalFinanceManager.git
-cd AiProMaxPersonalFinanceManager
-```
-
-<div dir="rtl" align="right">
-
-<p>یک محیط مجازی بسازید و آن را فعال کنید.</p>
-
-<p>در macOS یا Linux:</p>
-
-</div>
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-<div dir="rtl" align="right">
-
-<p>در Windows PowerShell:</p>
-
-</div>
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-<div dir="rtl" align="right">
-
-<p>وابستگی‌های پروژه را نصب کنید:</p>
-
-</div>
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-<div dir="rtl" align="right">
-
-<p>اگر در macOS یا Linux دستور <code dir="ltr">python</code> شناخته نشد، در دستورهای بعدی نیز به‌جای آن از <code dir="ltr">python3</code> استفاده کنید.</p>
-
-<p>جدول‌های دیتابیس محلی را بسازید:</p>
-
-</div>
-
-```bash
-python manage.py migrate
-```
-
-<div dir="rtl" align="right">
-
-<p>کاربر دمو و اطلاعات مالی نمونه را ایجاد کنید:</p>
-
-</div>
-
-```bash
-python manage.py seed_demo
-```
-
-<div dir="rtl" align="right">
-
-<p>سرور توسعه را اجرا کنید:</p>
-
-</div>
-
-```bash
-python manage.py runserver
-```
-
-<div dir="rtl" align="right">
-
-<p>حالا آدرس <a href="http://127.0.0.1:8000/" dir="ltr">http://127.0.0.1:8000/</a> را در مرورگر باز کنید و با اطلاعات زیر وارد شوید:</p>
-
-</div>
-
-```text
-Username: demo
-Password: demo1234
-```
-
-<div dir="rtl" align="right">
-
-<p>برای متوقف‌کردن سرور، در ترمینال کلیدهای <code dir="ltr">Ctrl+C</code> را فشار دهید. برای اجرای مجدد برنامه کافی است ابتدا محیط مجازی را فعال کنید و سپس دوباره دستور <code dir="ltr">python manage.py runserver</code> را اجرا کنید.</p>
-
-<h3>اجرای تست‌ها</h3>
-
-</div>
-
-```bash
-python manage.py test
-```
-
-<div dir="rtl" align="right">
-
-<h3>نکات</h3>
-
-<ul>
-  <li>پروژه در حالت محلی از SQLite استفاده می‌کند و به نصب دیتابیس جداگانه نیاز ندارد.</li>
-  <li>فایل محلی <code dir="ltr">db.sqlite3</code> روی سیستم شما ساخته می‌شود و داخل Git قرار نمی‌گیرد.</li>
-  <li>انتخابگر تاریخ شمسی و نمودارهای داشبورد، فایل‌های موردنیاز مرورگر را از CDN دریافت می‌کنند؛ بنابراین این بخش‌ها به اتصال اینترنت نیاز دارند.</li>
-  <li>تنظیمات فعلی برای آموزش و توسعه محلی مناسب است و نباید بدون آماده‌سازی‌های امنیتی مستقیماً در محیط واقعی منتشر شود.</li>
-</ul>
-
-</div>
+<p align="center">
+  <strong>FINORA</strong>
+  <br>
+  مدیریت هوشمندانه پول، با طراحی زیبا و تجربه‌ای متفاوت.
+</p>

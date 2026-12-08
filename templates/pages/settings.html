@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 
 {% block title %}تنظیمات | مدیریت مالی شخصی{% endblock %}
 
@@ -7,7 +7,7 @@
     <div class="page-header__text">
         <div class="breadcrumb"><span>تنظیمات</span></div>
         <h1 class="page-title">تنظیمات</h1>
-        <p class="page-subtitle">ظاهر برنامه و اطلاعات حساب خود را مدیریت کنید</p>
+        <p class="page-subtitle">ظاهر سامانه و اطلاعات حساب کاربری شما</p>
     </div>
 </div>
 
@@ -16,33 +16,32 @@
         <section class="card">
             <div class="card__header">
                 <div class="card__heading">
-                    <h2 class="card__title">ظاهر برنامه</h2>
-                    <p class="card__subtitle">حالت نمایش را انتخاب کنید؛ انتخاب شما ذخیره می‌شود.</p>
+                    <h2 class="card__title">ظاهر رابط کاربری</h2>
+                    <p class="card__subtitle">حالت نمایش دلخواه خود را انتخاب کنید. انتخاب شما ذخیره می‌شود.</p>
                 </div>
             </div>
             <div class="theme-options">
-                <button type="button" class="theme-option" data-theme-set="light" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-                    </svg>
-                    روشن
-                </button>
                 <button type="button" class="theme-option" data-theme-set="dark" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    <span class="theme-option__swatch theme-option__swatch--dark" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a7 7 0 1 0 9 9 9 9 0 0 1-9-9Z"></path>
                     </svg>
-                    تاریک
+                    <span>حالت تیره</span>
+                    <small class="muted">مشکی و طلایی</small>
                 </button>
-                <button type="button" class="theme-option" data-theme-set="system" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                        <path d="M8 21h8"></path><path d="M12 17v4"></path>
+                <button type="button" class="theme-option" data-theme-set="light" aria-pressed="false">
+                    <span class="theme-option__swatch theme-option__swatch--light" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2.5v2.2"></path>
+                        <path d="M12 19.3v2.2"></path>
+                        <path d="m4.9 4.9 1.6 1.6"></path>
+                        <path d="m17.5 17.5 1.6 1.6"></path>
+                        <path d="M2.5 12h2.2"></path>
+                        <path d="M19.3 12h2.2"></path>
                     </svg>
-                    سیستم
+                    <span>حالت روشن</span>
+                    <small class="muted">سفید و طلایی</small>
                 </button>
             </div>
         </section>
@@ -74,20 +73,20 @@
         <section class="card">
             <div class="card__header">
                 <div class="card__heading">
-                    <h2 class="card__title">دربارهٔ برنامه</h2>
+                    <h2 class="card__title">درباره سامانه</h2>
                 </div>
             </div>
-            <p class="muted" style="font-size:0.88rem; line-height:1.9;">
-                مدیریت مالی شخصی ابزاری برای ثبت درآمد و هزینه، مدیریت کارت‌ها، انتقال بین حساب‌ها و مشاهدهٔ گزارش‌های مالی به‌صورت هفتگی و ماهانه است. داده‌های شما فقط برای حساب کاربری خودتان نمایش داده می‌شود.
+            <p class="muted" style="font-size:0.86rem; line-height:1.9;">
+                «مدیریت مالی شخصی» یک سامانهٔ مینیمال و امن برای مدیریت کارت‌ها، تراکنش‌ها و گزارش‌های مالی شماست. داده‌ها به‌صورت خصوصی نگهداری می‌شوند و رابط کاربری با تمرکز بر وضوح و آرامش بصری طراحی شده است.
             </p>
             <div class="info-list" style="margin-top: var(--space-3);">
                 <div class="info-row">
                     <span class="info-row__label">نسخه</span>
-                    <span class="info-row__value">۱٫۰</span>
+                    <span class="info-row__value">۱.۰</span>
                 </div>
                 <div class="info-row">
-                    <span class="info-row__label">تقویم</span>
-                    <span class="info-row__value">شمسی</span>
+                    <span class="info-row__label">زبان</span>
+                    <span class="info-row__value">فارسی</span>
                 </div>
             </div>
         </section>
@@ -96,7 +95,7 @@
             <div class="card__header">
                 <div class="card__heading">
                     <h2 class="card__title">خروج از حساب</h2>
-                    <p class="card__subtitle">برای پایان دادن به نشست فعلی خارج شوید.</p>
+                    <p class="card__subtitle">پایان نشست کاری در این دستگاه</p>
                 </div>
             </div>
             <form method="post" action="{% url 'accounts:logout' %}">

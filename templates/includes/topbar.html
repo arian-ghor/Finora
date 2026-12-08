@@ -1,35 +1,35 @@
-<header class="topbar">
+﻿<header class="topbar">
     <button class="icon-btn topbar__menu" type="button" data-sidebar-open aria-label="باز کردن منو">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16"></path>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
             <path d="M4 12h16"></path>
-            <path d="M4 18h16"></path>
+            <path d="M4 17h16"></path>
         </svg>
     </button>
 
     <div class="topbar__heading">
         <span class="topbar__greeting">خوش آمدید، {{ user.get_full_name|default:user.username }}</span>
-        <span class="topbar__date">به پنل مدیریت مالی خود خوش آمدید</span>
+        <span class="topbar__date">مدیریت هوشمند دارایی‌های شما</span>
     </div>
 
     <div class="topbar__actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر پوسته" aria-pressed="false">
-            <span class="theme-toggle__sun" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر پوسته" aria-pressed="false" title="تغییر پوسته">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2"></path>
-                    <path d="M12 20v2"></path>
-                    <path d="m4.93 4.93 1.41 1.41"></path>
-                    <path d="m17.66 17.66 1.41 1.41"></path>
-                    <path d="M2 12h2"></path>
-                    <path d="M20 12h2"></path>
-                    <path d="m6.34 17.66-1.41 1.41"></path>
-                    <path d="m19.07 4.93-1.41 1.41"></path>
+                    <path d="M12 2.5v2.2"></path>
+                    <path d="M12 19.3v2.2"></path>
+                    <path d="m4.9 4.9 1.6 1.6"></path>
+                    <path d="m17.5 17.5 1.6 1.6"></path>
+                    <path d="M2.5 12h2.2"></path>
+                    <path d="M19.3 12h2.2"></path>
+                    <path d="m4.9 19.1 1.6-1.6"></path>
+                    <path d="m17.5 6.5 1.6-1.6"></path>
                 </svg>
             </span>
-            <span class="theme-toggle__moon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a7 7 0 1 0 9 9 9 9 0 0 1-9-9Z"></path>
                 </svg>
             </span>
         </button>

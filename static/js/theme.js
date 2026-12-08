@@ -1,73 +1,78 @@
-/* ==========================================================================
-   Theme controller — light / dark / system with persistence.
-   The initial theme is applied by an inline script in <head> to avoid FOUC.
-   ========================================================================== */
+﻿/* Theme controller: dark (default) / light with persistence. */
 (function () {
     var KEY = "fin-theme";
     var root = document.documentElement;
-    var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    function normalize(mode) {
+        if (mode === "light") return "light";
+        // 'dark', 'night', legacy values, or unknown -> dark (default)
+        return "dark";
+    }
 
     function storedMode() {
         try {
-            return localStorage.getItem(KEY) || "system";
+            return normalize(localStorage.getItem(KEY) || "dark");
         } catch (e) {
-            return "system";
+            return "dark";
         }
     }
 
-    function resolve(mode) {
-        if (mode === "light" || mode === "dark") return mode;
-        return media && media.matches ? "dark" : "light";
+    function updateMeta(theme) {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", theme);
     }
 
     function updateControls() {
-        var resolved = root.getAttribute("data-theme") || resolve(storedMode());
-        var mode = storedMode();
+        var theme = normalize(root.getAttribute("data-theme") || storedMode());
 
         document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-            var next = resolved === "dark" ? "روشن" : "تاریک";
+            var next = theme === "dark" ? "روشن" : "تیره";
             btn.setAttribute("aria-label", "تغییر پوسته به حالت " + next);
-            btn.setAttribute("aria-pressed", resolved === "dark" ? "true" : "false");
+            btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+            btn.setAttribute("title", "حالت " + next);
         });
 
         document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
-            var isActive = btn.getAttribute("data-theme-set") === mode;
+            var isActive = normalize(btn.getAttribute("data-theme-set")) === theme;
             btn.classList.toggle("is-active", isActive);
             btn.setAttribute("aria-pressed", isActive ? "true" : "false");
         });
     }
 
     function apply(mode, notify) {
-        var resolved = resolve(mode);
-        root.setAttribute("data-theme", resolved);
-        root.setAttribute("data-theme-mode", mode);
+        var theme = normalize(mode);
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-theme-mode", theme);
+        updateMeta(theme);
         updateControls();
         if (notify) {
             document.dispatchEvent(
-                new CustomEvent("themechange", { detail: { mode: mode, theme: resolved } })
+                new CustomEvent("themechange", { detail: { mode: theme, theme: theme } })
             );
         }
     }
 
     function setMode(mode) {
+        var theme = normalize(mode);
         try {
-            localStorage.setItem(KEY, mode);
+            localStorage.setItem(KEY, theme);
         } catch (e) {
-            /* storage unavailable — still apply for this session */
+            /* storage unavailable - still apply for this session */
         }
-        apply(mode, true);
+        apply(theme, true);
     }
 
     function toggle() {
-        var resolved = root.getAttribute("data-theme") || resolve(storedMode());
-        setMode(resolved === "dark" ? "light" : "dark");
+        var current = normalize(root.getAttribute("data-theme") || storedMode());
+        setMode(current === "dark" ? "light" : "dark");
     }
 
     document.addEventListener("DOMContentLoaded", function () {
         if (!root.getAttribute("data-theme")) {
             apply(storedMode(), false);
         } else {
-            updateControls();
+            // normalize any legacy value already in markup
+            apply(root.getAttribute("data-theme"), false);
         }
 
         document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
@@ -79,19 +84,6 @@
                 setMode(btn.getAttribute("data-theme-set"));
             });
         });
-
-        if (media) {
-            var handler = function () {
-                if (storedMode() === "system") {
-                    apply("system", true);
-                }
-            };
-            if (media.addEventListener) {
-                media.addEventListener("change", handler);
-            } else if (media.addListener) {
-                media.addListener(handler);
-            }
-        }
     });
 
     window.FinTheme = {
@@ -99,7 +91,7 @@
         toggle: toggle,
         mode: storedMode,
         resolved: function () {
-            return root.getAttribute("data-theme") || resolve(storedMode());
+            return normalize(root.getAttribute("data-theme") || storedMode());
         }
     };
 })();

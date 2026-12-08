@@ -1,13 +1,9 @@
-/* ==========================================================================
-   Charts — theme-aware Chart.js helpers.
-   Registered by declaring: <canvas data-chart="compare|doughnut|bar" ...>
-   Series JSON is read from the element referenced by data-series.
-   ========================================================================== */
+﻿/* Charts - theme-aware Chart.js helpers. */
 (function () {
     var charts = [];
     var palette = [
-        "#6366f1", "#10b981", "#f59e0b", "#0ea5e9", "#8b5cf6", "#ef4444",
-        "#14b8a6", "#ec4899", "#f97316", "#22c55e", "#3b82f6", "#a855f7"
+        "#cda968", "#86b892", "#d8be86", "#9aa8ba", "#cf7f74",
+        "#e6d3a8", "#8f6530", "#b5d7bd", "#e6ada4", "#c7d0db"
     ];
 
     function cssVar(name, fallback) {
@@ -40,24 +36,26 @@
     }
 
     function baseOptions() {
-        var muted = cssVar("--text-muted", "#64748b");
-        var border = cssVar("--border", "#e5e9f2");
-        var surface = cssVar("--surface", "#ffffff");
-        var text = cssVar("--text", "#0f172a");
+        var muted = cssVar("--text-muted", "#8a8278");
+        var border = cssVar("--border", "rgba(205,169,104,0.14)");
+        var surface = cssVar("--surface", "#111111");
+        var text = cssVar("--text", "#f5f1ea");
         var font = bodyFont();
 
         return {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 520 },
+            animation: { duration: 500 },
+            interaction: { mode: "index", intersect: false },
             plugins: {
                 legend: {
                     labels: {
                         color: muted,
                         font: { family: font, size: 12 },
                         usePointStyle: true,
+                        pointStyle: "circle",
                         boxWidth: 8,
-                        padding: 14
+                        padding: 16
                     }
                 },
                 tooltip: {
@@ -70,12 +68,14 @@
                     borderWidth: 1,
                     padding: 12,
                     cornerRadius: 10,
-                    titleFont: { family: font },
+                    displayColors: true,
+                    titleFont: { family: font, weight: "500" },
                     bodyFont: { family: font },
                     callbacks: {
                         label: function (ctx) {
                             var value = ctx.parsed && ctx.parsed.y != null ? ctx.parsed.y : ctx.parsed;
-                            return " " + formatNumber(value);
+                            var label = ctx.label ? ctx.label + ": " : "";
+                            return " " + label + formatNumber(value);
                         }
                     }
                 }
@@ -84,38 +84,34 @@
     }
 
     function cartesianScales() {
-        var muted = cssVar("--text-muted", "#64748b");
-        var border = cssVar("--border", "#e5e9f2");
+        var muted = cssVar("--text-muted", "#8a8278");
+        var border = cssVar("--border", "rgba(205,169,104,0.14)");
         var font = bodyFont();
         return {
             x: {
                 grid: { display: false },
-                ticks: { color: muted, font: { family: font } }
+                border: { display: false },
+                ticks: { color: muted, font: { family: font, size: 11 } }
             },
             y: {
                 beginAtZero: true,
-                grid: { color: border, drawBorder: false },
+                border: { display: false },
+                grid: { color: border, drawTicks: false },
                 ticks: {
                     color: muted,
+                    padding: 10,
                     precision: 0,
-                    font: { family: font },
-                    callback: function (value) {
-                        return formatNumber(value);
-                    }
+                    font: { family: font, size: 11 },
+                    callback: function (value) { return formatNumber(value); }
                 }
             }
         };
     }
 
-    function track(chart) {
-        charts.push(chart);
-        return chart;
-    }
+    function track(chart) { charts.push(chart); return chart; }
 
     function destroyAll() {
-        charts.forEach(function (chart) {
-            try { chart.destroy(); } catch (e) { /* noop */ }
-        });
+        charts.forEach(function (chart) { try { chart.destroy(); } catch (e) { /* noop */ } });
         charts = [];
     }
 
@@ -132,12 +128,10 @@
                 labels: ["درآمد", "هزینه"],
                 datasets: [{
                     data: [income, expense],
-                    backgroundColor: [
-                        cssVar("--success", "#10b981"),
-                        cssVar("--danger", "#ef4444")
-                    ],
-                    borderRadius: 12,
-                    maxBarThickness: 96
+                    backgroundColor: [cssVar("--success", "#86b892"), cssVar("--danger", "#cf7f74")],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    maxBarThickness: 88
                 }]
             },
             options: options
@@ -150,8 +144,11 @@
 
         var options = optionsFactory();
         options.scales = undefined;
-        options.cutout = "62%";
+        options.cutout = "68%";
         options.plugins.legend.position = "bottom";
+        options.plugins.tooltip.callbacks.label = function (ctx) {
+            return " " + (ctx.label || "") + ": " + formatNumber(ctx.parsed);
+        };
 
         return track(new Chart(canvas, {
             type: "doughnut",
@@ -160,9 +157,11 @@
                 datasets: [{
                     data: data.map(function (row) { return row.value; }),
                     backgroundColor: palette,
-                    borderColor: cssVar("--surface", "#ffffff"),
-                    borderWidth: 2,
-                    hoverOffset: 6
+                    borderColor: cssVar("--surface", "#111111"),
+                    borderWidth: 3,
+                    hoverOffset: 6,
+                    spacing: 2,
+                    borderRadius: 4
                 }]
             },
             options: options
@@ -183,8 +182,9 @@
                 labels: data.map(function (row) { return row.label; }),
                 datasets: [{
                     data: data.map(function (row) { return row.value; }),
-                    backgroundColor: cssVar("--primary", "#6366f1"),
+                    backgroundColor: cssVar("--primary", "#cda968"),
                     borderRadius: 8,
+                    borderSkipped: false,
                     maxBarThickness: 44
                 }]
             },
@@ -205,8 +205,7 @@
 
     document.addEventListener("DOMContentLoaded", renderAll);
     document.addEventListener("themechange", function () {
-        /* allow CSS variables to settle before re-rendering */
-        window.setTimeout(renderAll, 30);
+        window.setTimeout(renderAll, 40);
     });
 
     window.FinCharts = { render: renderAll };
